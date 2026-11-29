@@ -111,7 +111,7 @@ stop_running_copy() {
 main() {
   printf '\n  Sixgree — installer\n\n'
 
-  [ "$(uname -s)" = "Darwin" ] || fail "This installer is for macOS. On Linux, run: npx sixgree (needs Node 22.13 or later). Windows isn't supported yet."
+  [ "$(uname -s)" = "Darwin" ] || fail "This installer is for macOS. For Windows or Linux, download the app from https://sixgree.com/download/"
 
   local arch
   # A Terminal running under Rosetta reports x86_64 even on Apple Silicon, and
