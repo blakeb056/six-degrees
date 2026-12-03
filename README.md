@@ -23,6 +23,13 @@ free to download and use; its source code is private (see [LICENSE](LICENSE)).
 
 ## Download
 
+<p align="center">
+  <a href="https://github.com/blakeb056/six-degrees/releases/latest/download/Sixgree-Mac-Apple-Silicon.dmg"><img src="docs/img/download-apple-silicon.png" width="346" alt="Download Sixgree for a Mac with Apple Silicon (M1 or newer)"></a>
+  <a href="https://github.com/blakeb056/six-degrees/releases/latest/download/Sixgree-Mac-Intel.dmg"><img src="docs/img/download-intel.png" width="346" alt="Download Sixgree for a Mac with an Intel chip"></a><br>
+  <a href="https://github.com/blakeb056/six-degrees/releases/latest/download/Sixgree-Windows-Setup.exe"><img src="docs/img/download-windows.png" width="346" alt="Download Sixgree for Windows 10 or 11 (beta): one-click Setup.exe"></a>
+  <a href="https://github.com/blakeb056/six-degrees/releases/latest/download/Sixgree-Linux-x64.deb"><img src="docs/img/download-linux.png" width="346" alt="Download Sixgree for Linux (beta): .deb for Ubuntu and Debian"></a>
+</p>
+
 | Platform | Download | Needs |
 |---|---|---|
 | **macOS**, Apple Silicon (M1 or newer) | [Sixgree-Mac-Apple-Silicon.dmg](https://github.com/blakeb056/six-degrees/releases/latest/download/Sixgree-Mac-Apple-Silicon.dmg) | macOS 13.5 (Ventura) or later |
