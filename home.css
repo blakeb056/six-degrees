@@ -1,0 +1,276 @@
+/* The home page. After style.css, which has the header, the footer and the colours.
+   Rules it keeps: flat colour in big areas, and a tier's colour only ever means that tier;
+   black, white and the app's own background for everything else; one thought to a screen;
+   Manrope 800 for what's said, the system font for the rest. No card, glow, gradient,
+   shadow or rounded corner. What moves comes in from the left, on one clock (home.js). */
+
+.home {
+  --ink: #0d0d11; --soft: #55565f; --app: #f4f5fc;
+  --m: clamp(20px, 3.9vw, 76px); --bar: 64px;
+  --u: min(1vw, calc((100svh - var(--bar)) / 58));
+  --gap: clamp(72px, 9.5vw, 168px);
+  --say: clamp(34px, 5vw, 92px);
+  --text-size: clamp(17px, 1.3vw, 22px);
+  color: var(--ink); font-size: var(--text-size); line-height: 1.45;
+}
+.home :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 0; }
+.home :is(.btn, .top-get):focus-visible { outline-color: var(--ink); }
+/* Selected text keeps its colour, on a paler patch of whatever it's on. */
+.home ::selection { background: #dfe1ee; } .home :is(.first .r, .order, .way-ask, .close) ::selection, .home :is(.r, .way-ask)::selection { background: rgba(255, 255, 255, 0.55); } .home :is(.say-it, .btn, .after-dl) ::selection, .home .btn::selection { background: #4a4b57; }
+.home section[id], .home ol[id] { scroll-margin-top: 0; }
+
+/* The header sits still here, so each screen gets the whole window. */
+.home .top { position: static; border-bottom: 0; background: #fff; }
+.home .top-bar { max-width: none; height: var(--bar); padding: 0 var(--m); }
+.home .top-get, .home .brand img { border-radius: 0; }
+.home .brand img { border-radius: 22%; }
+
+.home main { max-width: none; padding: 0; }
+.home main > section { padding: var(--gap) var(--m); }
+.home h1, .home h2 { font-family: var(--display); font-weight: 800; margin: 0; color: inherit; }
+.home h2 { font-size: var(--say); letter-spacing: -0.05em; line-height: 1.02; text-wrap: balance; }
+.home h2 span { white-space: nowrap; }
+.home :is(h2, h3, .say, blockquote, .gets strong) { word-spacing: 0.06em; } .home .close h2 { word-spacing: 0; }
+.home p, .home figure { margin: 0; }
+.home main a { text-decoration-color: currentColor; text-underline-offset: 0.2em; }
+.home main a:hover { text-decoration-thickness: 2px; }
+.home button { cursor: pointer; } .home button:not(.btn) { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+
+/* A tier's colour, wherever one is meant. */
+.home .t-s { --t: var(--tier-s); } .home .t-a { --t: var(--tier-a); } .home .t-b { --t: var(--tier-b); } .home .t-c { --t: var(--tier-c); } .home .t-d { --t: var(--tier-d); }
+
+/* ---------- 1. six steps: each is a degree further from you, so each is smaller ---------- */
+.home main > .first { position: relative; min-height: calc(100svh - var(--bar)); padding: 0; }
+.home .six { font-size: inherit; }
+.r { display: flex; align-items: center; width: max-content; height: calc(var(--k) * 1.52 * var(--u)); padding: 0 calc(1.9 * var(--u)) 0 var(--m); background: var(--t); font-size: calc(var(--k) * var(--u)); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+.w { display: block; transform: translateY(-0.045em); }
+.r:nth-child(1) { --k: 8.5; width: 100%; } .r:nth-child(2) { --k: 6.9; } .r:nth-child(3) { --k: 5.7; } .r:nth-child(4) { --k: 4.65; } .r:nth-child(5) { --k: 3.7; } .r:nth-child(6) { --k: 2.9; }
+/* The sixth is out past the tiers: nobody there has been scanned yet. */
+.t-o { box-shadow: inset 0 0 0 max(4px, calc(0.42 * var(--u))) var(--tier-s); }
+
+/* Who that someone is: beside each step, placed by home.js. */
+.who { display: none; } .js .who { display: block; }
+.who p { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.25; }
+.who b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(16px, calc(1.45 * var(--u)), 28px); letter-spacing: -0.025em; }
+.who span { display: block; font-size: clamp(14px, calc(1.08 * var(--u)), 20px); color: var(--soft); }
+.who .ans b { font-size: clamp(21px, calc(2.5 * var(--u)), 50px); letter-spacing: -0.04em; line-height: 1.1; white-space: normal; text-wrap: balance; }
+.who .ans span { margin-top: 0.35em; color: var(--ink); white-space: normal; }
+
+.first .get { position: absolute; right: var(--m); bottom: calc(2.3 * var(--u)); width: max-content; max-width: min(calc(39 * var(--u)), 50vw); }
+.say { font-family: var(--display); font-weight: 800; font-size: clamp(21px, calc(2.1 * var(--u)), 42px); letter-spacing: -0.035em; line-height: 1.14; max-width: 15.5em; text-wrap: balance; }
+.btn { display: inline-block; border: 0; margin: calc(1.7 * var(--u)) 0 calc(1.1 * var(--u)); padding: 0.86em 1.25em 0.9em; background: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); color: #fff; font-family: var(--display); font-weight: 800; font-size: clamp(18px, calc(1.45 * var(--u)), 28px); letter-spacing: -0.02em; line-height: 1; text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+.btn:hover { background: #fff; color: var(--ink); }
+.free, .note, .not-mac { font-size: clamp(14px, calc(1.08 * var(--u)), 20px); color: var(--soft); }
+.first .free + .free { margin-top: 0.3em; } .first .free [hidden] + a { display: inline-block; } .first .free [hidden] + a::first-letter { text-transform: uppercase; }
+.first .not-mac { margin-top: 0.8em; color: var(--ink); }
+.note { position: absolute; left: var(--m); bottom: calc(2.3 * var(--u)); max-width: calc(56 * var(--u)); }
+.home .note .pick { flex-wrap: nowrap; gap: 0 calc(1.3 * var(--u)); } .home .note .pick > span { flex-basis: auto; margin: 0; white-space: nowrap; } .home .note .pick button { padding: 2px 0 3px; font-size: clamp(19px, calc(1.7 * var(--u)), 32px); }
+.home .note .pick button:is(:hover, [aria-pressed="true"]) { color: var(--ink); }
+.note p { margin-top: 0.7em; }
+
+/* Before the clock starts (home-start.js, and home.js draws every step from there). */
+.starting .r:not(:first-child) { clip-path: inset(0 100% 0 0); } .starting :is(.who p, .note > *) { opacity: 0; }
+
+/* What to do with the file, once a Mac download starts. */
+.home main > .after-dl { padding: 40px var(--m) 44px; background: var(--ink); color: #fff; }
+.after-dl:focus { outline: none; }
+.home .after-dl h2 { font-size: clamp(24px, 2.4vw, 40px); letter-spacing: -0.04em; }
+.after-dl ol { max-width: 46em; margin: 18px 0; padding-left: 1.3em; }
+.after-dl li { margin: 0 0 8px; } .after-dl a { color: #fff; }
+
+/* ---------- 2. everyone, in order ---------- */
+.home main > .rank { padding-bottom: 0; }
+.rank h2 span { display: block; }
+.rank-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(28px, 4vw, 76px); margin-top: clamp(24px, 2.6vw, 46px); }
+#rank-say { max-width: 31em; min-height: 5.9em; }
+/* The buttons stay in sight while the names below them change places. */
+@media (min-width: 861px) { .home main > .rank { padding-top: calc(var(--gap) * 0.8); } }
+.pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+.pick > span { flex-basis: 100%; margin-bottom: 2px; color: var(--soft); }
+.home .pick button { padding: 4px 0; border-bottom: 4px solid transparent; font-family: var(--display); font-weight: 800; font-size: clamp(18px, 1.55vw, 28px); letter-spacing: -0.03em; line-height: 1.25; }
+.home .pick button:hover { border-bottom-color: var(--line-2); }
+.home .pick button[aria-pressed="true"] { border-bottom-color: currentColor; }
+/* The ranking's look like the download button, so they get pressed. */
+.rank .pick { gap: 10px; } .rank .pick > span { margin-bottom: 0; }
+.home .rank .pick button { padding: 0.5em 0.8em 0.55em; border: 3px solid var(--ink); line-height: 1; }
+.home .rank .pick button[aria-pressed="true"] { background: var(--ink); color: #fff; } .home .rank .pick button:hover:not([aria-pressed="true"]) { border-color: var(--ink); background: var(--app); }
+
+.ranking { margin: clamp(14px, 1.6vw, 28px) calc(-1 * var(--m)) 0; } .order { position: relative; }
+/* Whoever you point at: their score over the tiers, their name over the names. */
+.line { --l: clamp(92px, 8.6vw, 168px); position: sticky; z-index: 3; top: 0; display: grid; grid-template-columns: var(--l) calc(50% + clamp(14px, 2vw, 38px) - var(--l)) minmax(0, 1fr); align-items: center; height: clamp(76px, 5.9vw, 112px); padding: 0 var(--m); background: #fff; }
+.line[hidden] { display: none; }
+.line .number span { display: block; margin-top: 5px; font-size: clamp(13px, 1vw, 16px); line-height: 1.2; color: var(--soft); font-weight: 400; }
+.line b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 2.5vw, 48px); letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+.line p:last-child { font-size: clamp(14px, 1.15vw, 20px); line-height: 1.35; } .line p:last-child span { display: block; color: var(--soft); } .line p:last-child span:first-child { color: var(--ink); font-weight: 600; }
+.bands, .band ol { list-style: none; margin: 0; padding: 0; }
+.bands { position: relative; color: #000; }
+.band { display: grid; grid-template-columns: clamp(92px, 8.6vw, 168px) minmax(0, 1fr); align-items: start; padding: 0.62em var(--m) 0.7em; background: var(--t); font-size: max(var(--px), calc(var(--n) * 1vw)); line-height: 1.2; }
+.band.t-s { --n: 2.5; --px: 25px; } .band.t-a { --n: 1.8; --px: 19.5px; } .band.t-b { --n: 1.42; --px: 17px; } .band.t-c { --n: 1.2; --px: 15.5px; } .band.t-d { --n: 1.12; --px: 15.5px; }
+.band h3 { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: 0; }
+.band h3 b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.7em; letter-spacing: -0.05em; line-height: 0.86; }
+.band.t-c h3 b, .band.t-d h3 b { font-size: 1.9em; }
+.band h3 span { display: block; margin-top: 6px; font-size: clamp(13px, 1vw, 16px); font-weight: 400; line-height: 1.2; }
+.band ol { display: flex; flex-wrap: wrap; gap: 0 0.95em; }
+.band ol li { margin: 0; white-space: nowrap; cursor: default; scroll-margin: 130px 0 30px; transform-origin: 0 0; transition: opacity 0.2s; }
+.band ol li b { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; }
+.band ol li span { font-size: max(13px, 0.52em); }
+.band:is(.t-b, .t-c, .t-d) ol li b { letter-spacing: -0.02em; }
+/* Point at someone and everyone steps back but the people they work with. */
+.looking .band ol li { opacity: 0.5; } .looking .band ol li:is(.with, .at) { opacity: 1; }
+.band ol li.at b { text-decoration: underline; text-decoration-thickness: max(2px, 0.08em); text-underline-offset: 0.14em; text-decoration-skip-ink: none; }
+.band ol li:focus-visible { outline: none; }
+.d-says { padding: 0.2em var(--m) 1.9em calc(var(--m) + clamp(92px, 8.6vw, 168px)); background: var(--tier-d); color: #000; } .d-says span { display: block; }
+/* While people change places, the colours are drawn underneath by home.js. */
+.fill { position: absolute; left: 0; right: 0; background: var(--t); display: none; }
+.moving .fill { display: block; } .moving .band { background: none; } .moving .band ol li { transition: none; will-change: transform, opacity; } .moving .watch { position: relative; z-index: 2; }
+
+/* ---------- 3. a company, and who gets you in: the first screen's step again ---------- */
+.home main > .ways { min-height: 100svh; padding-top: calc(var(--gap) * 0.75); padding-bottom: calc(var(--gap) * 0.6); }
+.places { display: flex; flex-wrap: wrap; gap: 0 0.62em; margin-top: clamp(16px, 1.8vw, 34px); font-size: clamp(28px, 3.7vw, 72px); }
+.places[hidden] { display: none; }
+.home .places button { font-family: var(--display); font-weight: 800; font-size: 1em; letter-spacing: -0.045em; line-height: 1.2; color: #8b8c96; transition: color 0.12s; }
+.home .places button:is(:hover, [aria-pressed="true"]) { color: var(--ink); }
+.home .places button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; }
+.ways-all { display: grid; margin-top: clamp(28px, 2.8vw, 50px); }
+.way { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 76px); }
+.js .way[hidden] { display: grid !important; visibility: hidden; }
+.home .way-ask { width: max-content; margin-left: calc(-1 * var(--m)); padding: 0.24em 0.34em 0.28em var(--m); background: var(--t); font-family: var(--display); font-weight: 800; font-size: clamp(48px, 5.7vw, 110px); letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+.home .way-who p + p { max-width: 27em; margin-top: 1em; font-size: clamp(18px, 1.5vw, 28px); line-height: 1.38; }
+.home .way-ask.t-o { background: none; }
+.home .way-to h3 { margin: 0 0 0.6em; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: -0.04em; line-height: 1.12; }
+.way-to ol { list-style: none; margin: 0; padding: 0; }
+.way-to li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.2fr); align-items: baseline; gap: 0 1em; margin: 0; padding: 0.5em 0 0.55em; border-top: 1px solid var(--line-2); }
+.way-to b { font-family: var(--display); font-weight: 800; font-size: 1.15em; letter-spacing: -0.03em; }
+.way-to :is(span, p) { color: var(--soft); } .way-to i { font-style: normal; text-align: right; } .way-to li :is(span, i) { font-size: 0.94em; } .home .way-to .btn { margin: 0.4em 0 0; }
+.home .way-to p { padding-top: 0.55em; border-top: 1px solid var(--line-2); }
+.home .ways-end { max-width: 58em; margin-top: clamp(24px, 2.6vw, 48px); color: var(--soft); } .ways-end a { color: var(--ink); }
+.home figure img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.home figcaption { margin-top: 18px; max-width: 46em; color: var(--soft); }
+.home figcaption b { color: var(--ink); }
+
+/* ---------- 4. the message ---------- */
+.home main > .say-it { display: flex; flex-direction: column; min-height: 100svh; gap: clamp(36px, 4.6vw, 84px); background: var(--ink); color: #fff; }
+.home main > .say-it a { color: #fff; }
+.say-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 18px 48px; }
+.home .say-it h2 { font-size: clamp(26px, 2.5vw, 46px); letter-spacing: -0.04em; }
+.role-in label { color: #a9aab4; margin-right: 0.5em; } .role-in[hidden] { display: none; }
+.home .role-in input { width: 10.5em; padding: 0 0 2px; border: 0; border-bottom: 4px solid #fff; border-radius: 0; background: none; color: #fff; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 1.9vw, 36px); letter-spacing: -0.035em; line-height: 1.25; }
+.unwritten blockquote { opacity: 0; }
+.asks { display: grid; flex: 1; align-items: center; }
+.ask { grid-area: 1 / 1; min-width: 0; }
+.ask-to { color: #a9aab4; } .ask-to span { display: block; }
+.ask blockquote { max-width: 21em; margin: 0.35em 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(27px, 4.15vw, 78px); letter-spacing: -0.045em; line-height: 1.12; text-wrap: pretty; overflow-wrap: anywhere; }
+.ask b { color: var(--t); font-weight: 800; }
+/* The longest message sets the height, so changing it moves nothing else. */
+.js .ask[hidden] { display: block !important; visibility: hidden; }
+.say-end { max-width: 54em; color: #a9aab4; }
+
+/* ---------- 5 and 6. your own people, with the risk, and what kind of thing it is ---------- */
+.big { max-width: 27em; margin-top: 0.9em !important; font-size: clamp(19px, 1.9vw, 34px); line-height: 1.35; letter-spacing: -0.01em; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(28px, 4vw, 76px); margin-top: clamp(36px, 4.4vw, 80px); }
+.home main > .yours { background: var(--app); }
+.yours figure { margin-top: clamp(24px, 2.6vw, 46px); }
+/* The picture's background is the section's; its top edge has the last of the app's toolbar shadow. */
+.yours figure img { -webkit-mask-image: linear-gradient(transparent, #000 4%); mask-image: linear-gradient(transparent, #000 4%); }
+.risk .two > div { padding-top: 20px; border-top: 4px solid var(--ink); }
+.home .risk h3 { margin: 0 0 0.7em; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: -0.04em; line-height: 1.12; }
+.risk h3 span { display: block; }
+.risk p { max-width: 34em; } .risk div p + p { margin-top: 0.9em; }
+.home .try { margin-top: clamp(36px, 3.6vw, 64px); max-width: 44em; }
+
+/* ---------- 7. questions ---------- */
+.home main > .faq-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(28px, 4vw, 76px); }
+.home .faq-home h2 { font-size: clamp(26px, 2.5vw, 46px); letter-spacing: -0.04em; }
+.qa details { border-top: 1px solid var(--line-2); } .qa details:last-of-type { border-bottom: 1px solid var(--line-2); }
+.qa summary { display: flex; justify-content: space-between; gap: 24px; padding: 0.95em 0; font-weight: 600; cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; flex: none; width: 1em; font-family: var(--display); font-weight: 800; font-size: 1.3em; line-height: 1; text-align: center; }
+.qa details[open] summary::after { content: "\2212"; }
+.qa details p { max-width: 42em; margin: 0 0 1.4em; }
+.qa .table-wrap { margin-bottom: 20px; font-size: 16px; }
+.more-q { padding-top: 1.1em; }
+/* The build's post cards (postTeaser), as plain links. */
+.posts-home { margin-top: clamp(36px, 4.4vw, 80px); max-width: 26em; }
+.home .posts-home > h3 { margin: 0 0 0.5em; font-size: 1em; font-weight: 400; color: var(--soft); }
+.home .posts-home .post { display: block; padding: 0; margin: 0 0 0.7em; border: 0; border-radius: 0; background: none; }
+.home .posts-home .post h3 { margin: 0; font-family: inherit; font-size: 1em; font-weight: 600; letter-spacing: 0; word-spacing: 0; line-height: 1.35; }
+.home .posts-home :is(.post-meta, .post-more) { display: none; }
+
+/* ---------- 8. back to the first step ---------- */
+.home main > .close { padding-top: calc(var(--gap) * 0.62); padding-bottom: calc(var(--gap) * 0.62); background: var(--tier-s); }
+.home .close h2 { font-size: calc(8.5 * var(--u)); line-height: 0.98; } .close h2 span { display: block; }
+.home .close .btn { margin: clamp(28px, 3vw, 54px) 0 0; } .home .close .btn:hover { background: var(--tier-s); color: var(--ink); }
+.gets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(28px, 4vw, 76px); list-style: none; margin: clamp(36px, 4.4vw, 80px) 0 0; padding: 0; }
+.gets li { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 4px solid var(--ink); }
+.gets strong { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: -0.04em; line-height: 1.1; }
+.gets-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; }
+.close p { margin-top: 32px; }
+.home .foot { padding-left: var(--m); padding-right: var(--m); border-top: 0; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 860px) {
+  .home { --bar: 56px; --u: 1vw; }
+  .home main > .first { min-height: 0; padding-bottom: 32px; }
+  .r { height: calc(var(--k) * 1.4 * var(--u)); padding-right: calc(3 * var(--u)); }
+  .r:nth-child(1) { --k: 21.4; height: auto; padding-top: calc(3 * var(--u)); padding-bottom: calc(4 * var(--u)); }
+  .r:nth-child(1) .w > span { display: block; line-height: 0.92; }
+  .r:nth-child(2) { --k: 9.75; width: 100%; } .r:nth-child(3) { --k: 8.1; } .r:nth-child(4) { --k: 6.7; } .r:nth-child(5) { --k: 5.4; } .r:nth-child(6) { --k: 4.5; }
+  .js .who { padding: 22px var(--m) 0; }
+  .who p { position: static; white-space: normal; } .who p:not(.ans):not(:last-child) { display: none; }
+  .who .ans b { font-size: 30px; } .who span { font-size: 16px; } .who p:last-child { margin-top: 10px; }
+  .first .get { position: static; width: auto; max-width: none; margin-top: 26px; padding: 0 var(--m); }
+  .say { max-width: none; font-size: 22px; } .btn { display: block; width: 100%; box-sizing: border-box; margin: 16px 0 12px; text-align: center; font-size: 19px; }
+  .free, .note, .not-mac { font-size: 15px; } /* The companies go under the sentence they change; what's true of them all goes last. */
+  .first { display: flex; flex-direction: column; } .note { display: contents; } .home .note .pick { margin: 18px var(--m) 0; } .note p { order: 1; margin: 26px var(--m) 0; }
+
+  .faq-home > div:first-child { display: contents; } .posts-home { order: 1; margin-top: 8px; }
+  .rank h2 span { display: inline; white-space: normal; }
+  .rank-side, .two, .home main > .faq-home, .gets { grid-template-columns: minmax(0, 1fr); }
+  .pick { flex-flow: column nowrap; align-items: flex-start; gap: 2px; } .pick > span { flex-basis: auto; } .home .pick button { padding: 7px 0 5px; text-align: left; }
+  .band { grid-template-columns: 1fr; gap: 8px; padding-top: 16px; padding-bottom: 18px; line-height: 1.24; }
+  .band ol li:nth-child(n+13) { display: none; } .band ol[data-more]::after { content: "+ " attr(data-more) " more"; font-size: 15px; font-weight: 400; align-self: center; }
+  .band h3 { display: flex; align-items: baseline; gap: 10px; } .band h3 b, .band:is(.t-c, .t-d) h3 b { font-size: 34px; } .band h3 span { margin: 0; font-size: 15px; }
+  .home .close h2 { font-size: 9.9vw; }
+  .home main > .say-it { min-height: 0; }
+  /* Edge to edge. */
+  .yours figure img { width: calc(100% + 2 * var(--m)); max-width: none; margin: 0 calc(-1 * var(--m)); }
+  .home .note .pick { flex-flow: row wrap; gap: 0 18px; } .home .note .pick > span { flex-basis: 100%; }
+  .places { gap: 0 0.5em; font-size: 8.2vw; } .way { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .role-in label { display: block; }
+  /* The ranking's buttons stay at the top, on one line, while the names under them move. */
+  .rank-side { display: contents; } #rank-say { min-height: 8.7em; margin-top: 24px; }
+  #rank-pick { position: sticky; top: 0; z-index: 4; flex-flow: row nowrap; gap: 8px; margin: 12px calc(-1 * var(--m)) 0; padding: 12px var(--m); background: #fff; }
+  #rank-pick > span, #rank-pick button span { display: none; } .ranking { margin-top: 0; }
+  .line { top: 66px; grid-template-columns: 58px minmax(0, 1fr); height: 122px; align-content: center; align-items: start; gap: 3px 0; } .line b { font-size: 24px; } .line .number { grid-row: 1 / 3; } .line p:last-child { grid-column: 2; font-size: 14px; line-height: 1.3; } .band ol li { scroll-margin-top: 200px; } .d-says { padding-left: var(--m); }
+  .home .rank .pick button { padding: 0.55em 0.7em 0.6em; font-size: 17px; }
+
+  /* The comparison, a block per row: each answer carries its column's name. */
+  .home :is(table, tbody, tr, th, td) { display: block; width: auto; }
+  .home thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .home tbody tr { padding: 18px 0; border-top: 1px solid var(--line); }
+  .home tbody :is(th, td) { padding: 0; border: 0; }
+  .home tbody th { font-size: 17px; }
+  .home tbody td { margin-top: 10px; }
+  .home tbody td::before { content: attr(data-label); display: block; width: auto; font-weight: 600; font-size: 14px; color: var(--faint); }
+}
+/* ---------- in between, and very big ---------- */
+@media (max-width: 345px) { .line { height: 146px; } }
+@media (max-width: 1200px) { .way-to li { grid-template-columns: auto minmax(0, 1fr); } .way-to li b { grid-column: 1 / 3; } .way-to li :is(span, i) { font-size: 15px; } }
+/* A short, wide window: the page starts a little taller than it, so the steps clear the companies. */
+@media (min-width: 1101px) and (max-height: 700px) { .home main > .first { min-height: calc(51.5 * var(--u) + 100px); } }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .home { --u: 1vw; }
+  .home main > .first { min-height: calc(48 * var(--u) + 290px); }
+  .line { height: 96px; }
+  .who .ans b { font-size: 2.1vw; }
+  .note { max-width: calc(50vw - 2 * var(--m)); } .home .note .pick { flex-wrap: wrap; } .home .note .pick > span { flex-basis: 100%; }
+}
+@media (min-width: 861px) and (max-height: 820px) {
+  .home main > .say-it { padding-top: 64px; padding-bottom: 64px; }
+  .ask blockquote { font-size: min(4.15vw, 6.6svh); }
+}
+@media (min-width: 1921px) {
+  .band { font-size: calc(var(--n) * 19.2px); }
+  .ways-all, .yours figure, .two, .gets, .faq-home { max-width: 1768px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
